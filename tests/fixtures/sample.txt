@@ -1,0 +1,28 @@
+Introduction to Retrieval-Augmented Generation
+
+Retrieval-Augmented Generation (RAG) is a technique that combines a retrieval mechanism with a large language model (LLM) to produce grounded, factual responses.
+
+How RAG Works
+
+In a standard RAG pipeline, documents are first split into smaller chunks and converted into vector embeddings using an embedding model. These embeddings are stored in a vector database.
+
+When a user submits a query, the query is also embedded and compared against stored embeddings using similarity search. The top-k most relevant chunks are retrieved and concatenated to form a context window that is passed to the LLM along with the original query.
+
+The LLM is then instructed to generate an answer based solely on the provided context. This approach reduces hallucinations because the model is anchored to retrieved evidence.
+
+Common Failure Modes
+
+1. Retrieval Failure: The relevant chunks are not retrieved because the embedding model does not capture semantic similarity correctly.
+2. Chunking Issues: Chunks are too large or too small, causing context dilution or missing information.
+3. Ranking Issues: The correct chunks are retrieved but ranked too low, causing them to be excluded from the top-k.
+4. Hallucination: The LLM generates claims not supported by the retrieved context.
+
+Evaluation Metrics
+
+- Precision@K measures the fraction of retrieved chunks that are relevant.
+- Faithfulness measures whether the answer is grounded in the context.
+- Answer Relevance measures whether the answer directly addresses the query.
+
+Optimization Strategies
+
+Improving RAG performance typically involves: increasing top-k retrieval, switching to hybrid search (BM25 + vector), adding cross-encoder rerankers, tuning chunk size, and constraining generation prompts to avoid hallucination.

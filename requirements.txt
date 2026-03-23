@@ -1,0 +1,53 @@
+# Web framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+
+# Task queue
+celery[redis]>=5.4.0
+redis>=5.2.0
+
+# Database
+sqlalchemy>=2.0.0
+aiosqlite>=0.20.0
+
+# Configuration
+pydantic-settings>=2.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# LLM
+anthropic>=0.40.0
+
+# RAG framework
+llama-index-core>=0.10.0
+llama-index-llms-anthropic>=0.3.0
+llama-index-embeddings-huggingface>=0.3.0
+
+# Vector store
+faiss-cpu>=1.8.0
+
+# Orchestration
+langgraph>=0.2.0
+langchain-core>=0.3.0
+
+# CLI
+typer[all]>=0.15.0
+
+# Dashboard
+streamlit>=1.40.0
+
+# Logging
+structlog>=24.0.0
+
+# Numeric / ML utilities
+numpy>=1.26.0
+scikit-learn>=1.5.0
+
+# HTTP client (for calling external pipelines)
+httpx>=0.28.0
+aiofiles>=24.0.0
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+pytest-cov>=5.0.0
